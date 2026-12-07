@@ -189,6 +189,27 @@ export default function Dashboard() {
         <Link to="/app/students" className="btn-primary"><Plus className="w-4 h-4" /> Inscrire un élève</Link>
       </div>
 
+      <section className="relative isolate min-h-[230px] overflow-hidden rounded-3xl bg-brand-950 shadow-[0_24px_60px_-28px_rgba(10,34,62,0.5)]">
+        <img
+          src="/images/Image_ChatGPT_5_oct._2026,_23_46_32.png"
+          alt="Élèves et enseignant en classe, en train de travailler"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-brand-950/95 via-brand-950/75 to-brand-950/15" />
+        <div className="relative flex min-h-[230px] max-w-xl flex-col justify-center px-6 py-8 sm:px-8 lg:px-10">
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-brand-200">La vie de votre établissement</span>
+          <h2 className="mt-2 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">Chaque journée compte.</h2>
+          <p className="mt-3 max-w-md text-sm leading-6 text-white/75 sm:text-base">
+            Suivez les élèves, accompagnez les enseignants et gardez toute votre école organisée depuis un seul espace.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-white/80">
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm">Élèves</span>
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm">Pédagogie</span>
+            <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-sm">Suivi quotidien</span>
+          </div>
+        </div>
+      </section>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <StatCard icon={Users} label="Élèves inscrits" value={counts.students} detail="Année scolaire en cours" trend={`${counts.students} actif(s)`} color="bg-brand-50 text-brand-600" delay={0} />
         <StatCard icon={UserCog} label="Enseignants" value={counts.teachers} detail="Corps enseignant" trend={`${counts.teachers} prof(s)`} color="bg-info-50 text-info-600" delay={80} />
