@@ -83,10 +83,10 @@ export default function ParentLogin() {
 
   return (
     <div className="min-h-screen flex">
-      <div className="hidden lg:flex lg:w-1/2 bg-brand-900 relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent-400 via-accent-500 to-accent-400" />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-brand-700/30 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-64 h-64 bg-accent-500/10 rounded-full blur-3xl" />
+      <div className="hidden lg:flex lg:w-1/2 bg-brand-950 relative overflow-hidden">
+        <img src="/images/Image_ChatGPT_5_oct._2026,_23_46_32.png" alt="Élèves et enseignant en classe" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/75 to-brand-950/20" />
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent-300 via-accent-500 to-accent-300" />
         <div className="relative z-10 flex flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-brand-600 flex items-center justify-center font-bold text-lg">A</div>
@@ -97,21 +97,21 @@ export default function ParentLogin() {
           </div>
           <div>
             <h2 className="font-display text-3xl font-bold leading-tight">Suivez la scolarité de vos enfants</h2>
-            <p className="text-brand-200 mt-4 max-w-md">Notes, bulletins, absences, emploi du temps, paiements — toutes les informations importantes en un seul endroit.</p>
+            <p className="text-white/75 mt-4 max-w-md">Notes, bulletins, absences, emploi du temps, paiements — toutes les informations importantes en un seul endroit.</p>
             <div className="mt-8 space-y-3">
               {[
                 { icon: GraduationCap, text: 'Notes et bulletins en temps réel' },
                 { icon: Heart, text: 'Présences et justifications d\'absence' },
                 { icon: ShieldCheck, text: 'Données sécurisées et confidentielles' },
               ].map((t, i) => (
-                <div key={i} className="flex items-center gap-3 text-sm text-brand-100">
-                  <div className="w-8 h-8 rounded-lg bg-brand-700/50 flex items-center justify-center"><t.icon className="w-4 h-4 text-accent-300" /></div>
+                <div key={i} className="flex items-center gap-3 text-sm text-white/80">
+                  <div className="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center backdrop-blur-sm"><t.icon className="w-4 h-4 text-accent-300" /></div>
                   {t.text}
                 </div>
               ))}
             </div>
           </div>
-          <p className="text-xs text-brand-400">© {new Date().getFullYear()} ASSOUNGA — Brazzaville, République du Congo</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} ASSOUNGA — Brazzaville, République du Congo</p>
         </div>
       </div>
 
