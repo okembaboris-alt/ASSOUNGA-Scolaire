@@ -18,6 +18,7 @@ export default function Dashboard() {
   const [counts, setCounts] = useState({ students: 0, enrollments: 0, pending: 0, payments: 0, attendance: 0, revenue: 0, teachers: 0, unpaid: 0 })
   const [recentPayments, setRecentPayments] = useState<Payment[]>([])
   const [recentEnrollments, setRecentEnrollments] = useState<Enrollment[]>([])
+  const [allEnrollments, setAllEnrollments] = useState<Pick<Enrollment, 'created_at'>[]>([])
   const [loading, setLoading] = useState(true)
   const [logoUrl, setLogoUrl] = useState<string | null>(null)
   const [revenueFilter, setRevenueFilter] = useState<'today' | 'week' | 'month' | 'year'>('month')
@@ -37,7 +38,7 @@ export default function Dashboard() {
 
       const [st, enr, pay, att, pen, tch, attRows, stRows] = await Promise.all([
         supabase.from('students').select('id, gender, level_name', { count: 'exact' }).eq('school_id', s.id).eq('status', 'active'),
-        supabase.from('enrollments').select('id', { count: 'exact', head: true }).eq('school_id', s.id),
+        supabase.from('enrollments').select('id, created_at', { count: 'exact' }).eq('school_id', s.id),
         supabase.from('payments').select('amount, paid_at, status').eq('school_id', s.id),
         supabase.from('attendance').select('id', { count: 'exact', head: true }).eq('school_id', s.id).eq('attendance_date', new Date().toISOString().slice(0, 10)),
         supabase.from('enrollments').select('id', { count: 'exact', head: true }).eq('school_id', s.id).eq('status', 'pending'),
@@ -46,6 +47,7 @@ export default function Dashboard() {
         supabase.from('students').select('*').eq('school_id', s.id).eq('status', 'active'),
       ])
       setAllStudents(stRows.data as Student[])
+      setAllEnrollments((enr.data ?? []) as Pick<Enrollment, 'created_at'>[])
       setTodayAttendance(attRows.data as AttRecord[])
       const paidPayments = (pay.data ?? []).filter(p => p.status === 'paid')
       const revenue = paidPayments.reduce((sum, p) => sum + (p.amount || 0), 0)
@@ -137,6 +139,16 @@ export default function Dashboard() {
     }).reduce((s, p) => s + p.amount, 0)
   })
   const maxRev = Math.max(...monthlyRevenue, 1)
+
+  const monthlyEnrollments = months.map((_, i) => {
+    const m = (8 + i) % 12
+    const y = now2.getFullYear() + (8 + i >= 12 ? 1 : 0)
+    return allEnrollments.filter(e => {
+      const d = new Date(e.created_at)
+      return d.getMonth() === m && d.getFullYear() === y
+    }).length
+  })
+  const maxEnrollments = Math.max(...monthlyEnrollments, 1)
 
   // Real level distribution
   const levelMap: Record<string, number> = {}
@@ -262,15 +274,15 @@ export default function Dashboard() {
         <div className="card p-5">
           <h3 className="section-title mb-4">Inscriptions par mois</h3>
           <div className="h-44 flex items-end gap-3 border-b border-slate-100 px-2 pt-4">
-            {monthlyRevenue.map((rev, index) => (
+            {monthlyEnrollments.map((count, index) => (
               <div key={index} className="flex-1 flex flex-col items-center gap-2">
-                <div className="w-full max-w-8 rounded-t-md bg-brand-500/80 hover:bg-brand-600 transition-all duration-200 cursor-default" style={{ height: `${(rev / maxRev) * 100}%`, minHeight: rev > 0 ? '4px' : '0' }} title={formatXAF(rev)} />
+                <div className="w-full max-w-8 rounded-t-md bg-accent-500/80 hover:bg-accent-600 transition-all duration-200 cursor-default" style={{ height: `${(count / maxEnrollments) * 100}%`, minHeight: count > 0 ? '4px' : '0' }} title={`${count} inscription(s)`} />
                 <span className="text-[10px] text-slate-400">{months[index]}</span>
               </div>
             ))}
           </div>
           <div className="mt-3 flex items-center justify-between">
-            <span className="badge bg-brand-50 text-brand-700 tabular-nums">Total : {formatNumber(counts.students)}</span>
+            <span className="badge bg-accent-50 text-accent-700 tabular-nums">Total : {formatNumber(counts.enrollments)}</span>
             <Link to="/app/enrollments" className="text-xs text-brand-500 hover:underline">Détails</Link>
           </div>
         </div>
