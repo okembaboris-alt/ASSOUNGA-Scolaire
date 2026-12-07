@@ -234,10 +234,10 @@ export default function Canteen() {
           <div className="card w-full max-w-lg">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <h3 className="font-display font-semibold text-slate-800">{editingMeal ? 'Modifier le repas' : 'Planifier un repas'}</h3>
-              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-lg px-3 py-2 sm:col-span-2">{error}</div>}
               <button onClick={() => setShowMealForm(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={saveMeal} className="p-5 grid sm:grid-cols-2 gap-4">
+              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-xl px-3 py-2 sm:col-span-2">{error}</div>}
               <div><label className="label">Date *</label><input type="date" className="input" required value={mealForm.meal_date} onChange={e => setMealForm({ ...mealForm, meal_date: e.target.value })} /></div>
               <div><label className="label">Type de repas</label><select className="input" value={mealForm.meal_type} onChange={e => setMealForm({ ...mealForm, meal_type: e.target.value })}>{mealTypes.map(m => <option key={m.value} value={m.value}>{m.label}</option>)}</select></div>
               <div className="sm:col-span-2"><label className="label">Menu</label><input className="input" value={mealForm.menu} onChange={e => setMealForm({ ...mealForm, menu: e.target.value })} placeholder="Riz, sauce, poulet" /></div>

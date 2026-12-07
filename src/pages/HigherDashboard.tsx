@@ -122,7 +122,7 @@ export default function HigherDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {kpis.map((k, i) => (
           <div key={i} className="stat-card">
-            <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${k.color} mb-3`}>
+            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${k.color} mb-3`}>
               <k.icon className="w-5 h-5" />
             </div>
             <p className="text-2xl font-display font-bold text-slate-900">{k.value}</p>
@@ -219,24 +219,24 @@ export default function HigherDashboard() {
         <div className="card p-5">
           <h3 className="section-title mb-4">Actions rapides</h3>
           <div className="space-y-2">
-            <Link to="/app/higher/students" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-50 transition group">
-              <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><Users className="w-4 h-4" /></div>
+            <Link to="/app/higher/students" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-50 transition group">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><Users className="w-4 h-4" /></div>
               <span className="text-sm font-medium text-slate-700">Ajouter un étudiant</span>
             </Link>
-            <Link to="/app/higher/programs" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-50 transition group">
-              <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><BookMarked className="w-4 h-4" /></div>
+            <Link to="/app/higher/programs" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-50 transition group">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><BookMarked className="w-4 h-4" /></div>
               <span className="text-sm font-medium text-slate-700">Créer une filière</span>
             </Link>
-            <Link to="/app/higher/units" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-50 transition group">
-              <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><BookOpen className="w-4 h-4" /></div>
+            <Link to="/app/higher/units" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-50 transition group">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><BookOpen className="w-4 h-4" /></div>
               <span className="text-sm font-medium text-slate-700">Créer une UE</span>
             </Link>
-            <Link to="/app/higher/grades" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-50 transition group">
-              <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><ClipboardCheck className="w-4 h-4" /></div>
+            <Link to="/app/higher/grades" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-50 transition group">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><ClipboardCheck className="w-4 h-4" /></div>
               <span className="text-sm font-medium text-slate-700">Saisir des notes</span>
             </Link>
-            <Link to="/app/higher/finance" className="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-brand-50 transition group">
-              <div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><Wallet className="w-4 h-4" /></div>
+            <Link to="/app/higher/finance" className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-brand-50 transition group">
+              <div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-100"><Wallet className="w-4 h-4" /></div>
               <span className="text-sm font-medium text-slate-700">Enregistrer un paiement</span>
             </Link>
           </div>

@@ -230,10 +230,10 @@ export default function Transport() {
           <div className="card w-full max-w-lg">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <h3 className="font-display font-semibold text-slate-800">{editingRoute ? 'Modifier la ligne' : 'Nouvelle ligne de transport'}</h3>
-              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-lg px-3 py-2 sm:col-span-2">{error}</div>}
               <button onClick={() => setShowRouteForm(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={saveRoute} className="p-5 grid sm:grid-cols-2 gap-4">
+              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-xl px-3 py-2 sm:col-span-2">{error}</div>}
               <div className="sm:col-span-2"><label className="label">Nom de la ligne *</label><input className="input" required value={routeForm.route_name} onChange={e => setRouteForm({ ...routeForm, route_name: e.target.value })} placeholder="Ligne 1 — Centre-ville" /></div>
               <div><label className="label">Plaque du véhicule</label><input className="input" value={routeForm.vehicle_plate} onChange={e => setRouteForm({ ...routeForm, vehicle_plate: e.target.value })} placeholder="CE-1234-AB" /></div>
               <div><label className="label">Capacité (places)</label><input type="number" className="input" value={routeForm.capacity} onChange={e => setRouteForm({ ...routeForm, capacity: e.target.value })} placeholder="30" /></div>

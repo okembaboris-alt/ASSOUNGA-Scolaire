@@ -330,10 +330,10 @@ export default function Messages() {
           <div className="card w-full max-w-lg">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <h3 className="font-display font-semibold text-slate-800 flex items-center gap-2"><Send className="w-5 h-5 text-brand-600" /> Nouveau message</h3>
-              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-lg px-3 py-2">{error}</div>}
               <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={send} className="p-5 space-y-4">
+              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-xl px-3 py-2">{error}</div>}
               <TemplatePicker onUse={(tpl) => setForm({ ...form, subject: tpl.subject, body: tpl.body })} />
               <div><label className="label">Destinataire</label>
                 <select className="input" value={form.recipient_id} onChange={e => setForm({ ...form, recipient_id: e.target.value })}>

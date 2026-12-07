@@ -151,10 +151,10 @@ export default function Schedule() {
           <div className="card w-full max-w-lg">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <h3 className="font-display font-semibold text-slate-800 flex items-center gap-2"><CalendarDays className="w-5 h-5 text-brand-600" /> {editing ? 'Modifier le créneau' : 'Nouveau créneau'}</h3>
-              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-lg px-3 py-2">{error}</div>}
               <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={save} className="p-5 grid sm:grid-cols-2 gap-4">
+              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-xl px-3 py-2 sm:col-span-2">{error}</div>}
               <div><label className="label">Classe *</label><input className="input" required value={form.class_name} onChange={e => setForm({ ...form, class_name: e.target.value })} placeholder="6ème A" /></div>
               <div><label className="label">Matière *</label><input className="input" required value={form.subject_name} onChange={e => setForm({ ...form, subject_name: e.target.value })} placeholder="Mathématiques" /></div>
               <div className="sm:col-span-2"><label className="label">Enseignant</label>
