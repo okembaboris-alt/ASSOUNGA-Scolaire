@@ -107,15 +107,16 @@ export default function Login() {
 
   return (
     <div className="min-h-screen flex">
-      <div className="hidden lg:flex lg:w-1/2 bg-white relative overflow-hidden border-r border-slate-200">
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-700 via-accent-500 to-brand-700" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-brand-50 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent-50 rounded-full blur-3xl" />
-        <div className="relative z-10 flex flex-col justify-between p-12 text-slate-900">
+      <div className="hidden lg:flex lg:w-1/2 bg-brand-950 relative overflow-hidden border-r border-brand-900">
+        <img src="/images/Image_ChatGPT_5_oct._2026,_23_46_32.png" alt="Élèves et enseignant en classe" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950 via-brand-950/75 to-brand-950/20" />
+        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-300 via-accent-400 to-brand-300" />
+        <div className="relative z-10 flex flex-col justify-between p-12 text-white">
           <BrandLogo className="h-24 w-auto self-start" />
           <div>
-            <h2 className="font-display text-3xl font-bold leading-tight">Gérez votre établissement en toute simplicité</h2>
-            <p className="text-slate-500 mt-4 max-w-md">Élèves, paiements, bulletins, transport, cantine — tout est réuni dans une seule plateforme sécurisée.</p>
+            <span className="page-kicker text-brand-200">ASSOUNGA SCOLAIRE</span>
+            <h2 className="font-display text-3xl font-bold leading-tight mt-2">Gérez votre établissement en toute simplicité</h2>
+            <p className="text-white/75 mt-4 max-w-md">Élèves, paiements, bulletins, transport, cantine — tout est réuni dans une seule plateforme sécurisée.</p>
             <div className="mt-8 space-y-3">
               {[
                 'Inscriptions et cartes scolaires avec QR code',
@@ -123,14 +124,14 @@ export default function Login() {
                 'Bulletins avec calcul automatique des moyennes',
                 'Gestion du transport et de la cantine',
               ].map((t, i) => (
-                <div key={i} className="flex items-center gap-3 text-sm text-slate-600">
-                  <CheckCircle2 className="w-5 h-5 text-brand-600 shrink-0" />
+                <div key={i} className="flex items-center gap-3 text-sm text-white/80">
+                  <CheckCircle2 className="w-5 h-5 text-accent-300 shrink-0" />
                   {t}
                 </div>
               ))}
             </div>
           </div>
-          <p className="text-xs text-slate-400">© {new Date().getFullYear()} ASSOUNGA — Brazzaville, République du Congo</p>
+          <p className="text-xs text-white/55">© {new Date().getFullYear()} ASSOUNGA — Brazzaville, République du Congo</p>
         </div>
       </div>
 

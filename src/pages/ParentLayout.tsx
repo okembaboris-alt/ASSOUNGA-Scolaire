@@ -44,9 +44,9 @@ export default function ParentLayout({ children }: { children: ReactNode }) {
   const logout = async () => { await signOut(); nav('/parent/login') }
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-[radial-gradient(circle_at_top_right,_rgba(220,232,247,0.42),_transparent_34%),linear-gradient(180deg,#f8fbff_0%,#eef3f9_100%)]">
       {/* Sidebar - desktop */}
-      <aside className={`fixed lg:sticky top-0 z-40 h-screen w-64 bg-brand-900 text-white flex flex-col transition-transform ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside className={`fixed lg:sticky top-0 z-40 h-screen w-64 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 text-white flex flex-col transition-transform ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className="h-16 flex items-center px-5 border-b border-brand-800">
           <div className="flex items-center gap-2">
             <div className="w-9 h-9 rounded-lg bg-brand-600 flex items-center justify-center font-bold text-sm">A</div>
@@ -64,7 +64,7 @@ export default function ParentLayout({ children }: { children: ReactNode }) {
             <div className="relative">
               <button
                 onClick={() => setChildDropdown(d => !d)}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-800/50 hover:bg-brand-800 transition text-left"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-800/50 hover:bg-brand-800 transition text-left"
               >
                 <div className="w-8 h-8 rounded-full bg-accent-500 flex items-center justify-center text-xs font-bold shrink-0">
                   {selectedChild ? initials(selectedChild.first_name, selectedChild.last_name) : '?'}
@@ -106,7 +106,7 @@ export default function ParentLayout({ children }: { children: ReactNode }) {
               end={n.end}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition ${isActive ? 'bg-brand-700/50 text-white font-semibold' : 'text-brand-200 hover:bg-brand-800/40 hover:text-white'}`
+                `nav-link ${isActive ? 'bg-brand-700/50 text-white font-semibold border-l-2 border-accent-400' : 'text-brand-200 hover:bg-brand-800/40 hover:text-white'}`
               }
             >
               <n.icon className="w-[18px] h-[18px] shrink-0" />
@@ -134,7 +134,7 @@ export default function ParentLayout({ children }: { children: ReactNode }) {
 
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top bar */}
-        <header className="h-14 bg-white border-b border-slate-200 flex items-center gap-3 px-4 sticky top-0 z-20">
+        <header className="h-14 bg-white/90 backdrop-blur-md border-b border-slate-200/80 flex items-center gap-3 px-4 sticky top-0 z-20">
           <button className="text-brand-700 lg:hidden" onClick={() => setOpen(o => !o)}>
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -168,7 +168,7 @@ export default function ParentLayout({ children }: { children: ReactNode }) {
       </div>
 
       {/* Bottom nav - mobile */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 flex items-center justify-around px-1 py-1 z-30 lg:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 flex items-center justify-around px-1 py-1 z-30 lg:hidden">
         {navItems.slice(0, 5).map(n => (
           <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => `flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg transition ${isActive ? 'text-brand-600' : 'text-slate-400'}`}>
             <n.icon className="w-5 h-5" />
