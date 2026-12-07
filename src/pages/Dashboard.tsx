@@ -191,7 +191,7 @@ export default function Dashboard() {
 
       <section className="relative isolate min-h-[230px] overflow-hidden rounded-3xl bg-brand-950 shadow-[0_24px_60px_-28px_rgba(10,34,62,0.5)]">
         <img
-          src="/images/Image_ChatGPT_5_oct._2026,_23_46_32.png"
+          src="/images/assounga-classroom-learning.png"
           alt="Élèves et enseignant en classe, en train de travailler"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
