@@ -14,7 +14,7 @@ type SubjectRow = { subject: string; avg: number; coef: number; points: number; 
 
 const subjectAppreciation = (avg: number): string => {
   if (avg >= 16) return 'Excellent'
-  if (avg >= 14) return 'Tres bien'
+  if (avg >= 14) return 'Très bien'
   if (avg >= 12) return 'Bien'
   if (avg >= 10) return 'Assez bien'
   if (avg >= 8) return 'Insuffisant'
@@ -135,7 +135,7 @@ export default function Reports() {
   const print = () => window.print()
 
   if (loading) return <div className="text-slate-400 text-sm flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" /> Chargement...</div>
-  if (!school) return <div className="card p-8 text-center"><p className="text-slate-500">Creez d'abord votre etablissement.</p></div>
+  if (!school) return <div className="card p-8 text-center"><p className="text-slate-500">Créez d’abord votre établissement.</p></div>
 
   const lvl = student?.level_name?.toLowerCase() ?? ''
   const levelLabel = lvl.includes('maternelle') ? 'MATERNELLE' : lvl.includes('primaire') ? 'PRIMAIRE' : lvl.includes('college') ? 'COLLEGE' : lvl.includes('lycee') ? 'LYCEE' : lvl.includes('superieur') || lvl.includes('supérieur') ? 'SUPERIEUR' : 'COLLEGE'
@@ -145,7 +145,7 @@ export default function Reports() {
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div>
           <h1 className="font-display text-2xl font-bold text-slate-900">Bulletins</h1>
-          <p className="text-slate-500 text-sm">Generez un bulletin imprimable par eleve et par periode.</p>
+          <p className="text-slate-500 text-sm">Générez un bulletin imprimable par élève et par période.</p>
         </div>
         <div className="flex flex-wrap gap-2 items-center">
           <select className="input w-auto" value={studentId} onChange={e => setStudentId(e.target.value)}>
@@ -196,15 +196,15 @@ export default function Reports() {
             <div className="text-right">
               <p className="text-xs text-danger-600 font-bold uppercase tracking-wide">Bulletin de notes - {levelLabel}</p>
               <p className="font-display font-bold text-brand-700">{period}</p>
-              <p className="text-xs text-slate-500">Annee {new Date().getFullYear()}-{new Date().getFullYear() + 1}</p>
+              <p className="text-xs text-slate-500">Année {new Date().getFullYear()}-{new Date().getFullYear() + 1}</p>
             </div>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 py-5 text-sm bg-slate-50 rounded-lg px-4">
-            <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Nom et prenoms</span><span className="font-semibold text-slate-800">{student.first_name} {student.last_name}</span></div>
+            <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Nom et prénoms</span><span className="font-semibold text-slate-800">{student.first_name} {student.last_name}</span></div>
             <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Classe</span><span className="font-semibold text-slate-800">{student.class_name || '-'}</span></div>
             <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Matricule</span><span className="font-semibold text-slate-800">{student.registration_number}</span></div>
-            <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Ne(e) le</span><span className="font-semibold text-slate-800">{student.birth_date || '-'}</span></div>
+            <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Né(e) le</span><span className="font-semibold text-slate-800">{student.birth_date || '-'}</span></div>
             <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Trimestre</span><span className="font-semibold text-slate-800">{period}</span></div>
             <div className="flex justify-between border-b border-slate-100 py-1"><span className="text-slate-400">Effectif classe</span><span className="font-semibold text-slate-800">{classSize}</span></div>
           </div>
@@ -212,11 +212,11 @@ export default function Reports() {
           <table className="w-full text-sm border border-slate-200 rounded-lg overflow-hidden mt-4">
             <thead className="bg-brand-700 text-white text-xs uppercase">
               <tr>
-                <th className="text-left px-3 py-2.5 font-semibold">Matiere</th>
+                <th className="text-left px-3 py-2.5 font-semibold">Matière</th>
                 <th className="text-right px-3 py-2.5 font-semibold">Note /20</th>
                 <th className="text-right px-3 py-2.5 font-semibold">Coef.</th>
                 <th className="text-right px-3 py-2.5 font-semibold">Total</th>
-                <th className="text-left px-3 py-2.5 font-semibold">Appreciation</th>
+                <th className="text-left px-3 py-2.5 font-semibold">Appréciation</th>
               </tr>
             </thead>
             <tbody>
@@ -234,7 +234,7 @@ export default function Reports() {
             </tbody>
             <tfoot>
               <tr className="bg-brand-700 text-white">
-                <td className="px-3 py-3 font-bold">Moyenne generale</td>
+                <td className="px-3 py-3 font-bold">Moyenne générale</td>
                 <td className="px-3 py-3 text-right font-extrabold">{formatGrade(generalAvg)}</td>
                 <td className="px-3 py-3 text-right font-semibold">{formatGrade(totalCoef)}</td>
                 <td className="px-3 py-3 text-right font-semibold">{formatGrade(totalPoints)}</td>
@@ -245,7 +245,7 @@ export default function Reports() {
 
           <div className="grid grid-cols-4 gap-2 mt-4 bg-slate-50 rounded-lg p-4 text-center">
             <div>
-              <p className="text-xs text-slate-400">Moyenne generale</p>
+              <p className="text-xs text-slate-400">Moyenne générale</p>
               <p className="font-display text-lg font-bold text-slate-800">{formatGrade(generalAvg)}/20</p>
             </div>
             <div>
@@ -254,7 +254,7 @@ export default function Reports() {
             </div>
             <div>
               <p className="text-xs text-slate-400">Conduite</p>
-              <p className="font-display text-lg font-bold text-slate-800">{studentAbsences > 5 ? 'A ameliorer' : 'Satisfaisante'}</p>
+              <p className="font-display text-lg font-bold text-slate-800">{studentAbsences > 5 ? 'À améliorer' : 'Satisfaisante'}</p>
             </div>
             <div>
               <p className="text-xs text-slate-400">Absences</p>
@@ -263,12 +263,12 @@ export default function Reports() {
           </div>
 
           <div className="mt-4">
-            <p className="text-xs text-brand-700 font-bold uppercase tracking-wide">Appreciation generale du conseil de classe</p>
+            <p className="text-xs text-brand-700 font-bold uppercase tracking-wide">Appréciation générale du conseil de classe</p>
             <p className={`text-sm font-semibold mt-1 ${ap.tone}`}>{ap.label}</p>
             {generalAvg >= 10 ? (
-              <p className="text-sm text-danger-600 font-bold mt-1">Decision du conseil de classe : Admis</p>
+              <p className="text-sm text-danger-600 font-bold mt-1">Décision du conseil de classe : Admis</p>
             ) : (
-              <p className="text-sm text-danger-600 font-bold mt-1">Decision du conseil de classe : Conseil de classe</p>
+              <p className="text-sm text-danger-600 font-bold mt-1">Décision du conseil de classe : Conseil de classe</p>
             )}
           </div>
 
@@ -296,7 +296,7 @@ export default function Reports() {
           </div>
 
           <p className="text-center text-[10px] text-slate-400 mt-6">
-            Bulletin genere par ASSOUNGA - Annee {new Date().getFullYear()}-{new Date().getFullYear() + 1} - Document officiel de {school.name}.
+            Bulletin généré par ASSOUNGA - Année {new Date().getFullYear()}-{new Date().getFullYear() + 1} - Document officiel de {school.name}.
           </p>
         </div>
       )}
@@ -304,7 +304,7 @@ export default function Reports() {
       {!student && studentId && (
         <div className="card p-8 text-center text-slate-400 flex flex-col items-center gap-2">
           <FileText className="w-8 h-8 text-slate-300" />
-          <p>Selectionnez un eleve pour generer son bulletin.</p>
+          <p>Sélectionnez un élève pour générer son bulletin.</p>
         </div>
       )}
     </div>
