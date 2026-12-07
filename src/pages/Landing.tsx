@@ -78,56 +78,49 @@ export default function Landing() {
       </header>
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-white via-brand-50/50 to-accent-50/70">
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-brand-200/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-accent-200/25 blur-3xl" />
+      <section className="relative isolate min-h-[calc(100svh-4rem)] overflow-hidden bg-brand-950">
+        <img
+          src="/images/assounga-hero-congo-brazzaville.png"
+          alt="Élèves congolais en uniforme dans la cour de leur établissement"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,20,43,0.98)_0%,rgba(4,20,43,0.9)_27%,rgba(4,20,43,0.52)_54%,rgba(4,20,43,0.12)_100%)]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-950/75 via-transparent to-brand-950/10" />
+        <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-accent-500/15 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:pb-28 lg:pt-20">
-          <div className="animate-fade-in lg:pl-3">
-            <span className="mb-5 inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1.5 text-xs font-bold text-brand-700 shadow-sm">
-              <Sparkles className="h-3.5 w-3.5" /> Édition Congo-Brazzaville
+        <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-7xl items-center px-4 py-16 sm:px-6 lg:py-24">
+          <div className="max-w-2xl animate-fade-in">
+            <span className="mb-6 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-accent-300" /> Édition Congo-Brazzaville
             </span>
-            <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[1.04] tracking-[-0.045em] text-slate-950 sm:text-5xl lg:text-[4.35rem]">
-              La gestion scolaire enfin <span className="text-brand-600">simple, fiable</span> et <span className="text-accent-600">accessible.</span>
+            <h1 className="font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-[5rem]">
+              La gestion scolaire enfin <span className="text-brand-200">simple, fiable</span> et <span className="text-accent-300">accessible.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
               ASSOUNGA centralise élèves, paiements, présences, notes, bulletins et administration dans une seule interface pensée pour les établissements congolais.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/login?signup=1" className="btn-primary px-6 py-3.5 text-base shadow-lg shadow-brand-200/50 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-300/50">
+              <Link to="/login?signup=1" className="btn-primary border border-white/10 bg-white px-6 py-3.5 text-base text-brand-900 shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-50 hover:shadow-2xl">
                 Créer mon établissement <ArrowRight className="h-5 w-5" />
               </Link>
-              <a href="#features" className="btn-ghost px-6 py-3.5 text-base">
-                <PlayCircle className="h-5 w-5 text-brand-600" /> Voir une démo
+              <a href="#features" className="btn-ghost border-white/25 bg-white/10 px-6 py-3.5 text-base text-white backdrop-blur-md hover:border-white/50 hover:bg-white/20 hover:text-white">
+                <PlayCircle className="h-5 w-5 text-accent-300" /> Voir une démo
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-500">
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> Sans installation</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> Données sécurisées</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-500" /> Paiements en FCFA</span>
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-white/75">
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent-300" /> Sans installation</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent-300" /> Données sécurisées</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-accent-300" /> Paiements en FCFA</span>
             </div>
           </div>
 
-          <div className="relative animate-scale-in lg:-mr-10">
-            <div className="relative min-h-[390px] overflow-hidden rounded-[2rem] bg-brand-950 shadow-[0_32px_80px_-32px_rgba(10,34,62,0.55)] ring-1 ring-white/60 sm:min-h-[520px] lg:min-h-[620px]">
-              <img
-                src="/images/Image_ChatGPT_5_oct._2026,_23_46_32.png"
-                alt="Élèves africains accompagnés par leur enseignant en classe"
-                className="absolute inset-0 h-full w-full object-cover object-center transition duration-700 hover:scale-[1.02]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-tr from-brand-950/45 via-brand-950/5 to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3 sm:bottom-7 sm:left-7 sm:right-7">
-                <div className="rounded-2xl border border-white/25 bg-white/90 px-4 py-3 shadow-xl backdrop-blur-md sm:px-5">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-500">Une seule interface</p>
-                  <p className="mt-1 text-sm font-bold text-slate-900 sm:text-base">Tout votre établissement, au même endroit.</p>
-                </div>
-                <div className="hidden rounded-2xl border border-white/20 bg-brand-950/75 px-4 py-3 text-right text-white shadow-xl backdrop-blur-md sm:block">
-                  <p className="text-2xl font-extrabold leading-none">360°</p>
-                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-100">Pilotage scolaire</p>
-                </div>
-              </div>
+          <div className="absolute bottom-8 right-4 hidden animate-scale-in sm:block lg:right-6">
+            <div className="rounded-2xl border border-white/20 bg-brand-950/65 px-5 py-4 text-white shadow-2xl backdrop-blur-md">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-accent-300">Une seule interface</p>
+              <p className="mt-1 text-sm font-bold sm:text-base">Tout votre établissement, au même endroit.</p>
+              <div className="mt-3 flex items-center gap-2 text-xs text-white/65"><ShieldCheck className="h-4 w-4 text-brand-200" /> Pilotage scolaire à 360°</div>
             </div>
           </div>
         </div>

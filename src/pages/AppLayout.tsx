@@ -187,8 +187,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   const sidebarW = collapsed ? 'lg:w-16' : 'lg:w-60'
 
   return (
-    <div className="min-h-screen flex bg-[#F0F2F6]">
-      <aside className={`fixed lg:sticky top-0 z-40 h-screen ${sidebarW} w-60 bg-brand-900 text-white border-r border-brand-800 flex flex-col transition-all duration-200 ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+    <div className="min-h-screen flex bg-[radial-gradient(circle_at_top_right,_rgba(220,232,247,0.42),_transparent_34%),linear-gradient(180deg,#f8fbff_0%,#eef3f9_100%)]">
+      <aside className={`fixed lg:sticky top-0 z-40 h-screen ${sidebarW} w-60 bg-gradient-to-b from-brand-950 via-brand-900 to-brand-900 text-white border-r border-brand-800 flex flex-col transition-all duration-200 ${open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div className={`h-20 flex items-center px-4 border-b border-brand-800/60 ${collapsed ? 'lg:justify-center lg:px-2' : ''}`}>
           {logoUrl ? <img src={logoUrl} alt="ASSOUNGA" className={`${collapsed ? 'h-10 w-10' : 'h-14 w-full'} object-contain rounded-lg`} /> : <BrandLogo compact={collapsed} className={collapsed ? 'rounded-lg' : 'h-14 w-full'} />}
         </div>
@@ -263,7 +263,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             Mode hors-ligne — Les données sont en lecture seule. Les modifications seront synchronisées au retour de la connexion.
           </div>
         )}
-        <header className="h-16 bg-white border-b border-slate-200 flex items-center gap-3 px-4 sm:px-6 sticky top-0 z-20">
+        <header className="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200/80 flex items-center gap-3 px-4 sm:px-6 sticky top-0 z-20">
           <button className="text-brand-700" onClick={() => setOpen(o => !o)}>
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
