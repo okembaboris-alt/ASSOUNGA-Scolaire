@@ -111,9 +111,11 @@ export default function Students() {
           <h1 className="font-display text-2xl font-bold text-slate-900">Élèves</h1>
           <p className="text-slate-500 text-sm">{students.length} inscrit(s) · {school.name}</p>
         </div>
-        <button onClick={openNew} className="btn-primary"><Plus className="w-4 h-4" /> Nouvel élève</button>
-        <a href="/documents/inscription/Fiche_inscription_scolaire_ASSOUNGA_2026_2027.pdf" target="_blank" rel="noreferrer" className="btn-ghost"><FileDown className="w-4 h-4" /> Modèle fiche d'inscription</a>
-        {students.length > 0 && <button onClick={() => exportToExcel('liste_eleves', 'Élèves', filtered.map(s => ({ Prénom: s.first_name, Nom: s.last_name, Matricule: s.registration_number, Sexe: s.gender === 'F' ? 'Fille' : s.gender === 'M' ? 'Garçon' : 'Autre', 'Date de naissance': s.birth_date ? formatDate(s.birth_date) : '', Classe: s.class_name, Niveau: s.level_name, Statut: s.status, Tuteur: s.guardian_name, 'Téléphone tuteur': s.guardian_phone })))} className="btn-ghost"><FileSpreadsheet className="w-4 h-4" /> Excel</button>}
+        <div className="flex flex-wrap gap-2">
+          <button onClick={openNew} className="btn-primary"><Plus className="w-4 h-4" /> Nouvel élève</button>
+          <a href="/documents/inscription/Fiche_inscription_scolaire_ASSOUNGA_2026_2027.pdf" target="_blank" rel="noreferrer" className="btn-ghost"><FileDown className="w-4 h-4" /> Modèle fiche d'inscription</a>
+          {students.length > 0 && <button onClick={() => exportToExcel('liste_eleves', 'Élèves', filtered.map(s => ({ Prénom: s.first_name, Nom: s.last_name, Matricule: s.registration_number, Sexe: s.gender === 'F' ? 'Fille' : s.gender === 'M' ? 'Garçon' : 'Autre', 'Date de naissance': s.birth_date ? formatDate(s.birth_date) : '', Classe: s.class_name, Niveau: s.level_name, Statut: s.status, Tuteur: s.guardian_name, 'Téléphone tuteur': s.guardian_phone })))} className="btn-ghost"><FileSpreadsheet className="w-4 h-4" /> Excel</button>}
+        </div>
       </div>
 
       <div className="relative max-w-md">
@@ -176,10 +178,10 @@ export default function Students() {
           <div className="card w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between p-5 border-b border-slate-100 sticky top-0 bg-white">
               <h3 className="font-display font-semibold text-slate-800">{editing ? "Modifier l'élève" : "Nouvel élève"}</h3>
-              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-lg px-3 py-2 sm:col-span-2">{error}</div>}
               <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={save} className="p-5 grid sm:grid-cols-2 gap-4">
+              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-xl px-3 py-2 sm:col-span-2">{error}</div>}
               {editing && (
                 <div className="sm:col-span-2 flex items-center gap-4">
                   {form.photo_url ? (

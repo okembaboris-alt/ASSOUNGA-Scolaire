@@ -228,10 +228,10 @@ export default function Payments() {
           <div className="card w-full max-w-lg">
             <div className="flex items-center justify-between p-5 border-b border-slate-100">
               <h3 className="font-display font-semibold text-slate-800">Nouveau paiement</h3>
-              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-lg px-3 py-2">{error}</div>}
               <button onClick={() => setShowForm(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5" /></button>
             </div>
             <form onSubmit={save} className="p-5 grid sm:grid-cols-2 gap-4">
+              {error && <div className="text-sm text-danger-600 bg-danger-50 border border-danger-200 rounded-xl px-3 py-2 sm:col-span-2">{error}</div>}
               <div><label className="label">Référence</label><input className="input" value={form.reference} onChange={e => setForm({ ...form, reference: e.target.value })} /></div>
               <div><label className="label">Élève (facultatif)</label>
                 <select className="input" value={form.student_id} onChange={e => setForm({ ...form, student_id: e.target.value, payer_name: students.find(s => s.id === e.target.value)?.guardian_name || form.payer_name })}>
