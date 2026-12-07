@@ -6,4 +6,5 @@ dist/
 *.tsbuildinfo
 ASSOUNGA-Scolaire-import/
 assounga-scolaire.zip
+project-bolt*.zip
 .bolt/
