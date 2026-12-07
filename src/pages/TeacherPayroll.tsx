@@ -198,7 +198,7 @@ export default function TeacherPayroll() {
           <h1 className="page-heading mt-0.5">Paie des enseignants</h1>
           <p className="text-slate-500 text-sm mt-1">Calcul basé sur les heures validées · {school.name}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select className="input w-auto" value={selectedMonth} onChange={e => setSelectedMonth(Number(e.target.value))}>
             {Array.from({ length: 12 }, (_, i) => <option key={i + 1} value={i + 1}>{new Date(2026, i).toLocaleDateString('fr-FR', { month: 'long' })}</option>)}
           </select>
@@ -213,10 +213,10 @@ export default function TeacherPayroll() {
 
       {/* Global stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center"><Users className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Enseignants</p><p className="font-display text-lg font-bold text-slate-900">{teachers.length}</p></div>
-        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-lg bg-success-50 text-success-600 flex items-center justify-center"><CheckCircle2 className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Heures validées</p><p className="font-display text-lg font-bold text-slate-900">{fmtMin(teachers.reduce((s, t) => s + teacherStats(t.id).validated, 0))}</p></div>
-        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-lg bg-warning-50 text-warning-600 flex items-center justify-center"><TrendingUp className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Heures sup.</p><p className="font-display text-lg font-bold text-slate-900">{fmtMin(teachers.reduce((s, t) => s + teacherStats(t.id).overtime, 0))}</p></div>
-        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-lg bg-danger-50 text-danger-600 flex items-center justify-center"><AlertTriangle className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Absences</p><p className="font-display text-lg font-bold text-slate-900">{fmtMin(teachers.reduce((s, t) => s + teacherStats(t.id).absent, 0))}</p></div>
+        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center"><Users className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Enseignants</p><p className="font-display text-lg font-bold text-slate-900">{teachers.length}</p></div>
+        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-xl bg-success-50 text-success-600 flex items-center justify-center"><CheckCircle2 className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Heures validées</p><p className="font-display text-lg font-bold text-slate-900">{fmtMin(teachers.reduce((s, t) => s + teacherStats(t.id).validated, 0))}</p></div>
+        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-xl bg-warning-50 text-warning-600 flex items-center justify-center"><TrendingUp className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Heures sup.</p><p className="font-display text-lg font-bold text-slate-900">{fmtMin(teachers.reduce((s, t) => s + teacherStats(t.id).overtime, 0))}</p></div>
+        <div className="stat-card min-h-[90px]"><div className="w-8 h-8 rounded-xl bg-danger-50 text-danger-600 flex items-center justify-center"><AlertTriangle className="w-4 h-4" /></div><p className="text-[11px] text-slate-500 mt-2">Absences</p><p className="font-display text-lg font-bold text-slate-900">{fmtMin(teachers.reduce((s, t) => s + teacherStats(t.id).absent, 0))}</p></div>
       </div>
 
       {/* Filter */}
@@ -265,11 +265,11 @@ export default function TeacherPayroll() {
                     <td className="px-4 py-3"><span className={`badge ${period ? PERIOD_STATUS_TONES[period.status] : 'bg-slate-100 text-slate-500'}`}>{period ? PERIOD_STATUS_LABELS[period.status] : 'Non préparé'}</span></td>
                     <td className="px-4 py-3 text-right">
                       <div className="inline-flex gap-1">
-                        <button onClick={() => openSettings(t)} className="p-1.5 rounded-lg hover:bg-brand-50 text-brand-600" title="Paramètres paie"><Settings className="w-4 h-4" /></button>
-                        <button onClick={() => { setReportTeacher(t.id); setShowReport(true) }} className="p-1.5 rounded-lg hover:bg-info-50 text-info-600" title="Rapport détaillé"><FileText className="w-4 h-4" /></button>
-                        {(!period || period.status === 'draft') && <button onClick={() => preparePayroll(t)} className="p-1.5 rounded-lg hover:bg-brand-50 text-brand-600" title="Préparer la paie"><Calculator className="w-4 h-4" /></button>}
-                        {period?.status === 'draft' && <button onClick={() => validatePayroll(period)} className="p-1.5 rounded-lg hover:bg-success-50 text-success-600" title="Valider"><CheckCircle2 className="w-4 h-4" /></button>}
-                        {period?.status === 'validated' && <button onClick={() => lockPayroll(period)} className="p-1.5 rounded-lg hover:bg-danger-50 text-danger-600" title="Verrouiller"><Lock className="w-4 h-4" /></button>}
+                        <button onClick={() => openSettings(t)} className="p-1.5 rounded-xl hover:bg-brand-50 text-brand-600" title="Paramètres paie"><Settings className="w-4 h-4" /></button>
+                        <button onClick={() => { setReportTeacher(t.id); setShowReport(true) }} className="p-1.5 rounded-xl hover:bg-info-50 text-info-600" title="Rapport détaillé"><FileText className="w-4 h-4" /></button>
+                        {(!period || period.status === 'draft') && <button onClick={() => preparePayroll(t)} className="p-1.5 rounded-xl hover:bg-brand-50 text-brand-600" title="Préparer la paie"><Calculator className="w-4 h-4" /></button>}
+                        {period?.status === 'draft' && <button onClick={() => validatePayroll(period)} className="p-1.5 rounded-xl hover:bg-success-50 text-success-600" title="Valider"><CheckCircle2 className="w-4 h-4" /></button>}
+                        {period?.status === 'validated' && <button onClick={() => lockPayroll(period)} className="p-1.5 rounded-xl hover:bg-danger-50 text-danger-600" title="Verrouiller"><Lock className="w-4 h-4" /></button>}
                       </div>
                     </td>
                   </tr>

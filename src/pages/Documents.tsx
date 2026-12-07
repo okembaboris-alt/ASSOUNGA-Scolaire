@@ -170,15 +170,16 @@ export default function Documents() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="font-display text-2xl font-bold text-slate-900">Documents administratifs</h1>
-        <p className="text-slate-500 text-sm">Générez des documents PDF professionnels — {school.name}</p>
+        <span className="page-kicker">Administration</span>
+        <h1 className="page-heading mt-0.5">Documents administratifs</h1>
+        <p className="text-slate-500 text-sm mt-1">Générez des documents PDF professionnels pour {school.name}</p>
       </div>
 
       {!selectedDoc ? (
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {docCards.map(card => (
             <button key={card.type} onClick={() => { setSelectedDoc(card.type); setSelectedStudentId(students[0]?.id || ''); setSelectedPaymentId(payments[0]?.id || ''); setSelectedClass(classes[0]?.name || ''); setSelectedSubject(subjectList[0]?.name || '') }}
-              className="card p-5 text-left hover:border-brand-300 hover:shadow-md transition group cursor-pointer">
+              className="card p-5 text-left hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-card transition group cursor-pointer">
               <div className={`w-11 h-11 rounded-xl ${card.color} flex items-center justify-center mb-3 group-hover:scale-105 transition`}>
                 <card.icon className="w-6 h-6" />
               </div>
